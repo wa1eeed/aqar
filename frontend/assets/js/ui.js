@@ -267,8 +267,9 @@ window.MZ = window.MZ || {};
           '</ul></div>' +
         '</div>' +
         '<div class="footer-legal">' +
-          '<span>رخصة فال: ' + cfg.brand.falLicense + '</span><span>السجل التجاري: ' + cfg.brand.cr + '</span>' +
-          '<span>جميع الإعلانات مرخّصة وفق اشتراطات الهيئة العامة للعقار</span>' +
+          (cfg.licensing && cfg.licensing.showRegaInFooter === false ? '' : '<span class="lic-badge"><img src="assets/img/brands/rega.png" alt="الهيئة العامة للعقار"><span><small>رخصة فال للمنشأة</small><b>' + cfg.brand.falLicense + '</b></span></span>') +
+          (cfg.brand.ejar && !(cfg.licensing && cfg.licensing.showEjarInFooter === false) ? '<span class="lic-badge"><img src="assets/img/brands/ejar.png" alt="منصة إيجار"><span><small>رقم العضوية في إيجار</small><b>' + cfg.brand.ejar + '</b></span></span>' : '') +
+          '<span class="fl-txt">السجل التجاري: ' + cfg.brand.cr + '<br>جميع الإعلانات مرخّصة وفق اشتراطات الهيئة العامة للعقار</span>' +
         '</div>' +
         '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' ' + cfg.brand.fullName + '. جميع الحقوق محفوظة.</span>' +
           '<span><a href="#">سياسة الخصوصية</a> · <a href="#">الشروط والأحكام</a></span></div>' +
@@ -462,6 +463,7 @@ window.MZ = window.MZ || {};
       cfg.licensing = c.licensing;
       if (c.licensing.regaFalLicense) cfg.brand.falLicense = c.licensing.regaFalLicense;
       if (c.licensing.cr) cfg.brand.cr = c.licensing.cr;
+      if (c.licensing.ejarMembership) cfg.brand.ejar = c.licensing.ejarMembership;
     }
     if (c.map) {
       cfg.map.provider = c.map.provider || cfg.map.provider;

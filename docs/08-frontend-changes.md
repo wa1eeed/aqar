@@ -121,3 +121,18 @@ Copy `spec-assets/rega-logo.png` → `frontend/assets/img/brands/rega.png` and `
 ≤ 36 px height, and replace them with official high-resolution/SVG versions when the company supplies
 them (keep the same file names). Add payment-method logos (mada, Visa, Mastercard, Apple Pay,
 STC Pay) as SVGs from the providers' official brand kits only.
+
+### تنفيذ — شارات الترخيص (الهيئة العامة للعقار / إيجار) ✅
+
+نُقلت شارات الترخيص من النموذج المعتمد (`design/prototype`) إلى الواجهة الإنتاجية — كانت مفقودة:
+- **الصور:** `frontend/assets/img/brands/rega.png` و`ejar.png` (شعار الهيئة العامة للعقار + منصة إيجار، 38px).
+- **صفحة العقار** (`pages/property.js`, قسم «بيانات الترخيص»): شارة `.lic-badge` بشعار الهيئة
+  + «رخصة فال للمنشأة» + الرقم من `p.agent.fal` (وإلا `cfg.brand.falLicense`)؛ ولعروض الإيجار شارة
+  إيجار تظهر عند توفّر `cfg.brand.ejar`.
+- **التذييل** (`ui.js`): شارتا الهيئة/إيجار بخلفية بيضاء (مطابقة للنموذج) + سطر «السجل التجاري…»،
+  تحترمان أعلام `licensing.showRegaInFooter` / `showEjarInFooter`.
+- **مصدر البيانات:** `applyConfig` يقرأ الآن `licensing.ejarMembership` → `cfg.brand.ejar` (إضافةً إلى
+  `regaFalLicense`/`cr` سابقاً). الحقول كلّها موجودة في `GET /public/config.licensing`.
+- **CSS:** `.lic-badges/.lic-badge/.fl-txt` في `main.css` (منقولة من النموذج).
+- **متبقٍّ:** صفحة إعدادات «الترخيص والامتثال» في لوحة المكتب لتحرير هذه الأرقام والأعلام
+  (الحقول مدعومة في الباك إند عبر `settings.licensing`، لكن لا تُحرَّر من واجهة اللوحة بعد).
