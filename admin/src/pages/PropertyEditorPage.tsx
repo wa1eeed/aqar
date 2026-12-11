@@ -292,6 +292,17 @@ export function PropertyEditorPage() {
       void api<{ items: StaffMember[] }>('/admin/staff').then((r) => setAgents(r.items.filter((a) => a.isActive)));
   }, [load, can]);
 
+  // After creating a draft we land on #sec-media; scroll the media section into view once it renders
+  // (native hash scroll can't fire because the property loads asynchronously).
+  useEffect(() => {
+    if (!p || window.location.hash !== '#sec-media') return;
+    const t = window.setTimeout(
+      () => document.getElementById('sec-media')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      150,
+    );
+    return () => window.clearTimeout(t);
+  }, [p]);
+
   // New listings start with the first district of the city and the current user as agent.
   useEffect(() => {
     if (!isNew || form.districtId || !cities.length) return;
@@ -316,7 +327,7 @@ export function PropertyEditorPage() {
   };
 
   const save = useCallback(
-    async (opts: { silent?: boolean; toEditor?: boolean } = {}) => {
+    async (opts: { silent?: boolean } = {}) => {
       if (!opts.silent) setBusy(true);
       setError(null);
       setFields({});
@@ -324,10 +335,9 @@ export function PropertyEditorPage() {
         const body = toBody(formRef.current, isNew);
         if (isNew) {
           const created = await api<AdminProperty>('/admin/properties', { body });
-          toast('تم إنشاء المسودة');
-          navigate(opts.toEditor ? `/properties/${created.id}/edit#sec-media` : `/properties/${created.id}`, {
-            replace: true,
-          });
+          toast('تم إنشاء المسودّة — أضِف الآن صور العقار والفيديو من قسم «الصور والملفات»');
+          // بعد إنشاء المسودّة نبقى في المحرّر (لا صفحة التفاصيل) حتى يُكمل المالك رفع الصور والفيديو.
+          navigate(`/properties/${created.id}/edit#sec-media`, { replace: true });
           return true;
         }
         const updated = await api<AdminProperty>(`/admin/properties/${id}`, { method: 'PATCH', body });
@@ -821,7 +831,7 @@ export function PropertyEditorPage() {
                 type="button"
                 className="btn btn--p"
                 disabled={!editable || busy}
-                onClick={() => void save({ toEditor: true })}
+                onClick={() => void save()}
               >
                 <Icon name="check" />
                 حفظ المسودة ومتابعة إضافة الصور
