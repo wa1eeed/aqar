@@ -68,3 +68,19 @@ await entitlements.assertWithinLimit(tenantId, 'staff.max', currentStaffCount); 
 
 هكذا تكتمل الطبقات الثلاث: **القدرة** (FEATURE_CATALOG) تُبنى مرّة، **الاستحقاق** يُضبط لكل باقة من
 اللوحة، والواجهة **تُخفي** والخادم **يُعطّل** تلقائياً حسب باقة الاشتراك.
+
+### الأسطح المربوطة حالياً بالاستحقاقات
+
+| الميزة | الإخفاء (واجهة) | التعطيل (خادم) |
+|---|---|---|
+| `auctions.enabled` | عنصر قائمة «المزادات» (`nav.ts` → `feature`) | `@RequireFeature` على نقاط المزادات |
+| `bankTransfer.enabled` | تبويب «التحويل البنكي» (`SETTINGS_TABS.feature`) | `SECTION_FEATURE` في `SettingsService.update` يرفض الحفظ |
+| `seo.advanced` | قسم «محركات الذكاء الاصطناعي (GEO/AEO)» في صفحة SEO (`UpgradeNotice`) | — (الحقول ضمن مفتاح `seo` العام) |
+| `properties.max` / `staff.max` | — | `assertWithinLimit` عند الإنشاء |
+
+- أدوات عامة: `useSession().hasFeature(key)`، `nav.ts` (`feature?`)، `SETTINGS_TABS` (`feature?`)،
+  و`UpgradeNotice` (لوحة بديلة بدعوة ترقية) في `settings/SettingsLayout.tsx`.
+- مرشّحون تالون بلا سطح واجهة بعد: `onlinePayments.enabled` (طرق الدفع في الحجز)،
+  `customDomain.enabled`، `api.enabled`/`api.calls`.
+- ملاحظة: المشترك التجريبي على باقة `trial` (seo.advanced=false)، لذا يظهر قسم SEO المتقدّم كلوحة
+  ترقية — وترقيته إلى `pro` من المصفوفة تُظهره فوراً (برهان حيّ على التحكّم حسب الباقة).

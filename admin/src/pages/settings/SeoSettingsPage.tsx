@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { useSession } from '../../app/session';
 import { useToast } from '../../components/Toast';
 import { api, ApiError } from '../../lib/api';
 import { FormError } from '../LoginPage';
-import { SettingsLayout, Switch } from './SettingsLayout';
+import { SettingsLayout, Switch, UpgradeNotice } from './SettingsLayout';
 
 interface Seo {
   siteName: string;
@@ -42,6 +43,8 @@ const col2: React.CSSProperties = { gridColumn: '1 / -1' };
 /** seo.manage — تحسين ظهور موقع المكتب في محركات البحث ومحركات الذكاء الاصطناعي. */
 export function SeoSettingsPage() {
   const show = useToast();
+  const { hasFeature } = useSession();
+  const advanced = hasFeature('seo.advanced');
   const [s, setS] = useState<Seo | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -201,6 +204,7 @@ export function SeoSettingsPage() {
             </div>
           </section>
 
+          {advanced ? (
           <section className="panel2">
             <div className="ph">
               <h3>محركات الذكاء الاصطناعي (GEO / AEO)</h3>
@@ -223,6 +227,12 @@ export function SeoSettingsPage() {
               </div>
             </div>
           </section>
+          ) : (
+            <UpgradeNotice
+              title="أدوات تحسين الظهور المتقدّمة (GEO / AEO)"
+              note="التحكّم في وصول روبوتات الذكاء الاصطناعي وملف llms.txt متاحان في باقة أعلى. رقِّ اشتراكك لتفعيلها."
+            />
+          )}
         </>
       )}
     </SettingsLayout>

@@ -301,3 +301,11 @@
   (علم مثبّت `false` دائماً) ولا تكشف `/me` الاستحقاقات. الآن النظام عام لأي ميزة.
 - اختبارات: `nav.test.ts` محدّث وناجح؛ `entitlements.spec`/`auth.spec` (12) ناجحة؛ admin tsc/vite نظيف،
   backend nest build نظيف.
+
+### ربط مزايا إضافية بالباقات
+- [x] تبويب «التحويل البنكي» مربوط بـ`bankTransfer.enabled`: يُخفى من القائمة (SETTINGS_TABS.feature)
+  ويُرفض حفظه خادمياً (SECTION_FEATURE في SettingsService.update).
+- [x] قسم «GEO/AEO» في صفحة SEO مربوط بـ`seo.advanced`: يظهر كـ`UpgradeNotice` للباقات الأدنى.
+- [x] آلية عامة لتبويبات الإعدادات (`SETTINGS_TABS.feature`) + مكوّن `UpgradeNotice` قابل لإعادة الاستخدام.
+- تالياً (بلا سطح بعد): onlinePayments.enabled (طرق الدفع)، customDomain.enabled، api.enabled.
+- اختبارات: admin (9) + backend settings/auth/entitlements (16) ناجحة؛ البناءان نظيفان.

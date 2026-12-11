@@ -10,6 +10,7 @@ import {
   type SettingsSectionKey,
 } from './schemas/index.js';
 import { checkBrandingContrast } from '../theme/contrast.js';
+import { EntitlementsService } from '../entitlements/entitlements.service.js';
 
 interface Actor {
   id?: string | null;
@@ -35,6 +36,11 @@ const SECTION_PERMISSION: Record<SettingsSectionKey, string> = {
   seo: 'seo.manage',
 };
 
+// أقسام إعدادات تتطلّب ميزة في باقة المشترك (طبقة Entitlements) — تعطيل خادمي لا إخفاء فقط.
+const SECTION_FEATURE: Partial<Record<SettingsSectionKey, string>> = {
+  bank_transfer: 'bankTransfer.enabled',
+};
+
 // الإعدادات لكل مشترك (SettingsSection بمفتاح مركّب [tenantId, key]).
 @Injectable()
 export class SettingsService {
@@ -42,6 +48,7 @@ export class SettingsService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly tenant: TenantContext,
+    private readonly entitlements: EntitlementsService,
   ) {}
 
   /** يقرأ قيمة قسم للمشترك الحالي؛ يعيد الافتراضي إذا لم يُحفظ بعد. */
@@ -75,6 +82,8 @@ export class SettingsService {
       throw new ForbiddenException(`يتطلّب صلاحية ${SECTION_PERMISSION[key]}`);
     }
     const tenantId = this.tenant.requireTenantId();
+    const feature = SECTION_FEATURE[key];
+    if (feature) await this.entitlements.assertFeature(tenantId, feature);
     const parsed = SETTINGS_SCHEMAS[key].safeParse(value);
     if (!parsed.success) {
       throw new BadRequestException({
