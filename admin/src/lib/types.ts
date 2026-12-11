@@ -11,6 +11,8 @@ export interface Me {
   };
   permissions: string[];
   scope: 'all' | 'own';
+  /** استحقاقات باقة المشترك المحلولة (مفتاح الميزة → قيمة). لإخفاء/تعطيل الميزات غير المشمولة. */
+  entitlements: Record<string, boolean | number | null>;
 }
 
 export type LoginStep = 'totp' | 'password_change' | 'totp_setup';

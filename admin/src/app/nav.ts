@@ -7,8 +7,11 @@ export interface NavItem {
   permission: string | null;
   group: 'main' | 'operations' | 'growth';
   phase: number;
-  /** Hidden unless the feature flag is on. */
-  flag?: 'auctions';
+  /**
+   * مفتاح ميزة من سجلّ الاستحقاقات (FEATURE_CATALOG). إن وُجد، يظهر العنصر فقط عندما تشمل
+   * باقة المشترك هذه الميزة (entitlements[feature] === true). هكذا نتحكّم بمزايا المنصة حسب الباقة.
+   */
+  feature?: string;
 }
 
 export const NAV: NavItem[] = [
@@ -26,7 +29,7 @@ export const NAV: NavItem[] = [
     permission: 'auctions.manage',
     group: 'operations',
     phase: 8,
-    flag: 'auctions',
+    feature: 'auctions.enabled',
   },
   { to: '/reports', icon: 'chart', label: 'التقارير', permission: 'reports.view', group: 'growth', phase: 7 },
   { to: '/seo', icon: 'search', label: 'تحسين الظهور (SEO)', permission: 'seo.manage', group: 'growth', phase: 6 },
@@ -50,10 +53,16 @@ export const GROUP_LABELS: Record<NavItem['group'], string | null> = {
   growth: 'النمو والإدارة',
 };
 
-/** Items visible to a user with `perms` (supports `settings.*` = any settings permission). */
-export function visibleNav(perms: readonly string[], flags: { auctions: boolean }): NavItem[] {
+/**
+ * Items visible to a user with `perms` (supports `settings.*` = any settings permission) whose
+ * plan includes the item's `feature` entitlement. Pass the resolved entitlements map from `/auth/me`.
+ */
+export function visibleNav(
+  perms: readonly string[],
+  entitlements: Record<string, boolean | number | null> = {},
+): NavItem[] {
   return NAV.filter((n) => {
-    if (n.flag === 'auctions' && !flags.auctions) return false;
+    if (n.feature && entitlements[n.feature] !== true) return false;
     if (n.permission === null) return true;
     if (n.permission.endsWith('.*')) {
       const prefix = n.permission.slice(0, -1);

@@ -13,6 +13,8 @@ interface SessionValue {
   signOut(): Promise<void>;
   reload(): Promise<void>;
   can(permission: string): boolean;
+  /** هل تشمل باقة المشترك هذه الميزة (قيمة boolean=true، أو حدّ عددي > 0)؟ لإخفاء/تعطيل الميزات. */
+  hasFeature(featureKey: string): boolean;
 }
 
 const SessionContext = createContext<SessionValue | null>(null);
@@ -59,6 +61,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         if (!me) return false;
         if (p.endsWith('.*')) return me.permissions.some((x) => x.startsWith(p.slice(0, -1)));
         return me.permissions.includes(p);
+      },
+      hasFeature: (key) => {
+        const v = me?.entitlements?.[key];
+        return v === true || (typeof v === 'number' && v > 0);
       },
     }),
     [status, me, loadMe, reset],

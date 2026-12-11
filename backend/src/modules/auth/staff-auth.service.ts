@@ -3,6 +3,7 @@ import { PrismaService } from '../../prisma/prisma.service.js';
 import { EncryptionService } from '../../common/crypto/encryption.service.js';
 import { TenantContext } from '../../common/tenant/tenant-context.js';
 import { AuditService } from '../../common/audit/audit.service.js';
+import { EntitlementsService } from '../entitlements/entitlements.service.js';
 import { PasswordService } from './password.service.js';
 import { TokensService } from './tokens.service.js';
 import { TotpService } from './totp.service.js';
@@ -32,6 +33,8 @@ export interface StaffMe {
   };
   permissions: string[];
   scope: 'all' | 'own';
+  /** استحقاقات باقة المشترك المحلولة (طبقة Entitlements) لإخفاء/إظهار الميزات في الواجهة. */
+  entitlements: Record<string, boolean | number | null>;
 }
 
 interface Challenge {
@@ -55,6 +58,7 @@ export class StaffAuthService {
     private readonly encryption: EncryptionService,
     private readonly tenant: TenantContext,
     private readonly audit: AuditService,
+    private readonly entitlements: EntitlementsService,
   ) {}
 
   async login(email: string, plain: string, meta: Meta): Promise<StaffLoginResult> {
@@ -169,6 +173,7 @@ export class StaffAuthService {
     if (!user) throw new UnauthorizedException();
     // الوكيل يرى صفوفه فقط؛ بقيّة الأدوار ترى الكلّ (docs/03). التفصيل الدقيق في AccessScopeService.
     const scope: 'all' | 'own' = user.role.key === 'agent' ? 'own' : 'all';
+    const entitlements = await this.entitlements.resolve(user.tenantId);
     return {
       typ: 'staff',
       staff: {
@@ -183,6 +188,7 @@ export class StaffAuthService {
       },
       permissions: user.role.permissions,
       scope,
+      entitlements,
     };
   }
 

@@ -291,3 +291,13 @@
   admin: tsc/vite نظيف، backend: nest build نظيف.
 - ℹ️ **النشر الحيّ متأخّر**: آخر دفعة (`251f301` + هذه) على `origin/main` لكن Coolify لم يُعِد النشر؛
   يلزم «Redeploy» من لوحة Coolify لتظهر التغييرات على aqaar.online.
+
+### محرّك الاستحقاقات — إكمال التحكّم بالمزايا حسب الباقة
+- [x] **كشف الاستحقاقات للوحة المكتب**: `GET /auth/me` يُعيد `entitlements` المحلولة.
+- [x] **إخفاء عام في الواجهة**: `useSession().hasFeature(key)` + تعميم `nav.ts` (`feature?: string`)
+  بدل العلم المثبّت `auctions` فقط؛ «المزادات» الآن مربوطة بـ`auctions.enabled`. الخادم يُعطّل
+  (`@RequireFeature` + الحارس العالمي) والواجهة تُخفي حسب باقة الاشتراك.
+- الحالة قبلها: المحرّك والفرض ومصفوفة الباقات جاهزة، لكن اللوحة كانت تُخفي `auctions` فقط
+  (علم مثبّت `false` دائماً) ولا تكشف `/me` الاستحقاقات. الآن النظام عام لأي ميزة.
+- اختبارات: `nav.test.ts` محدّث وناجح؛ `entitlements.spec`/`auth.spec` (12) ناجحة؛ admin tsc/vite نظيف،
+  backend nest build نظيف.

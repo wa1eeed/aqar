@@ -31,8 +31,9 @@ export function Shell() {
   const counts: Record<string, number> = { '/leads': newLeads, '/payments': underReview };
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  // Feature flags come from settings.features (Phase 2+); auctions stay hidden until then.
-  const items = visibleNav(me?.permissions ?? [], { auctions: false });
+  // Nav items gated by a `feature` key show only when the tenant's plan includes it
+  // (entitlements resolved server-side and returned by /auth/me).
+  const items = visibleNav(me?.permissions ?? [], me?.entitlements ?? {});
 
   let lastGroup: string | null = null;
   return (
