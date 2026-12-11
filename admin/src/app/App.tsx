@@ -6,6 +6,7 @@ import { TransfersPage } from '../pages/TransfersPage';
 import { BankTransferSettingsPage } from '../pages/settings/BankTransferSettingsPage';
 import { BookingSettingsPage } from '../pages/settings/BookingSettingsPage';
 import { BrandingSettingsPage } from '../pages/settings/BrandingSettingsPage';
+import { LicensingSettingsPage } from '../pages/settings/LicensingSettingsPage';
 import { SeoSettingsPage } from '../pages/settings/SeoSettingsPage';
 import { SETTINGS_TABS } from '../pages/settings/SettingsLayout';
 import { CustomersPage } from '../pages/CustomersPage';
@@ -223,6 +224,14 @@ export function App() {
           element={
             <Gate permission="settings.branding">
               <BrandingSettingsPage />
+            </Gate>
+          }
+        />
+        <Route
+          path="settings/licensing"
+          element={
+            <Gate permission="settings.licensing">
+              <LicensingSettingsPage />
             </Gate>
           }
         />

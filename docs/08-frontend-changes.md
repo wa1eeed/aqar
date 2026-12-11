@@ -134,5 +134,8 @@ STC Pay) as SVGs from the providers' official brand kits only.
 - **مصدر البيانات:** `applyConfig` يقرأ الآن `licensing.ejarMembership` → `cfg.brand.ejar` (إضافةً إلى
   `regaFalLicense`/`cr` سابقاً). الحقول كلّها موجودة في `GET /public/config.licensing`.
 - **CSS:** `.lic-badges/.lic-badge/.fl-txt` في `main.css` (منقولة من النموذج).
-- **متبقٍّ:** صفحة إعدادات «الترخيص والامتثال» في لوحة المكتب لتحرير هذه الأرقام والأعلام
-  (الحقول مدعومة في الباك إند عبر `settings.licensing`، لكن لا تُحرَّر من واجهة اللوحة بعد).
+- **صفحة الإعدادات:** `admin/.../settings/LicensingSettingsPage.tsx` (مسار `/settings/licensing`،
+  صلاحية `settings.licensing`) تحرّر: رقم فال وتاريخ انتهائه ورابط التحقق، رقم عضوية إيجار، السجل
+  التجاري والرقم الضريبي والعنوان الوطني، وأعلام العرض (التذييل/صفحة العقار/إيجار على الإيجار فقط)
+  عبر `PATCH /admin/settings/licensing`. وأُضيف `showOnPropertyPage` و`showEjarOnRentOnly` إلى
+  `GET /public/config.licensing` وتحترمهما شارات صفحة العقار.

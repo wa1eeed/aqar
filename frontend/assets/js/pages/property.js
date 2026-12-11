@@ -95,10 +95,11 @@
       var v = f.kind === 'date' ? new Date(s[f.key]).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }) : ui.fieldValue(f, s[f.key]);
       return '<div><span>' + f.label + '</span><b' + (f.kind === 'text' ? '' : ' style="direction:rtl"') + '>' + v + '</b></div>';
     }).join('') + '</div>' +
-      '<div class="lic-badges">' +
-        '<span class="lic-badge"><img src="assets/img/brands/rega.png" alt="الهيئة العامة للعقار"><span><small>رخصة فال للمنشأة</small><b>' + ui.esc((p.agent && p.agent.fal) || cfg.brand.falLicense || '—') + '</b></span></span>' +
-        (p.offer === 'rent' && cfg.brand.ejar ? '<span class="lic-badge"><img src="assets/img/brands/ejar.png" alt="منصة إيجار"><span><small>رقم العضوية في إيجار</small><b>' + ui.esc(cfg.brand.ejar) + '</b></span></span>' : '') +
-      '</div>' +
+      (cfg.licensing && cfg.licensing.showOnPropertyPage === false ? '' :
+        '<div class="lic-badges">' +
+          '<span class="lic-badge"><img src="assets/img/brands/rega.png" alt="الهيئة العامة للعقار"><span><small>رخصة فال للمنشأة</small><b>' + ui.esc((p.agent && p.agent.fal) || cfg.brand.falLicense || '—') + '</b></span></span>' +
+          (cfg.brand.ejar && (cfg.licensing && cfg.licensing.showEjarOnRentOnly === false ? true : p.offer === 'rent') ? '<span class="lic-badge"><img src="assets/img/brands/ejar.png" alt="منصة إيجار"><span><small>رقم العضوية في إيجار</small><b>' + ui.esc(cfg.brand.ejar) + '</b></span></span>' : '') +
+        '</div>') +
       '<p class="legal-note">' + I('shield') + 'هذا الإعلان مرخّص وفق اشتراطات الهيئة العامة للعقار. يمكنك التحقق من رقم الترخيص عبر منصة الهيئة.</p>';
 
     /* Price box */

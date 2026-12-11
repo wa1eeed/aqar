@@ -58,6 +58,8 @@ export class PublicConfigController {
         showRegaInFooter: licensing.showRegaInFooter,
         ejarMembership: licensing.ejarMembership,
         showEjarInFooter: licensing.showEjarInFooter,
+        showOnPropertyPage: licensing.showOnPropertyPage,
+        showEjarOnRentOnly: licensing.showEjarOnRentOnly,
         cr: licensing.crNumber,
         vatNumber: licensing.vatNumber,
       },
